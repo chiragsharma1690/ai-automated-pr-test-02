@@ -1,0 +1,29 @@
+name: VibeCoder CI Feedback
+
+on:
+  push:
+    branches:
+      - feature/*
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up Node.js
+      if: github.event_name == 'push' && github.ref == 'refs/heads/feature/*'
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Run static analysis and linting (optional)
+      run: npm run lint --if-present || true
+
+    - name: Run unit tests
+      run: npm test
