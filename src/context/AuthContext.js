@@ -2,27 +2,17 @@ import React, { createContext, useContext, useState } from 'react';
 
 const AuthContext = createContext();
 
-export const useAuth = () => {
-  return useContext(AuthContext);
-};
+export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [theme, setTheme] = useState('light');
 
-  const login = (email) => {
-    // Mock token storage
-    localStorage.setItem('authToken', email);
-    setIsAuthenticated(true);
-  };
-
-  const logout = () => {
-    // Clear token and reset state
-    localStorage.removeItem('authToken');
-    setIsAuthenticated(false);
+  const toggleTheme = () => {
+    setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+    <AuthContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </AuthContext.Provider>
   );

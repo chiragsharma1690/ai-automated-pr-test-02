@@ -2,16 +2,12 @@ import React from 'react';
 import { useAuth } from '../context/AuthContext';
 
 const Dashboard = () => {
-  const { isAuthenticated } = useAuth();
-
-  if (!isAuthenticated) {
-    return <div>Redirecting...</div>;
-  }
+  const { theme } = useAuth();
 
   return (
-    <div id="dashboard" className="flex flex-col items-center justify-center h-screen">
-      <h2 className="text-2xl font-bold mb-4">Welcome to the Dashboard</h2>
-      <LogoutButton />
+    <div className={`dashboard ${theme}`}>
+      {/* Dashboard content */}
+      <h1>Welcome to the Dashboard</h1>
     </div>
   );
 };

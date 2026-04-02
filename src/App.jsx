@@ -1,18 +1,13 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Login from './components/Login';
-import Dashboard from './pages/Dashboard';
 import AuthProvider from './context/AuthContext';
+import Navbar from './components/Navbar';
+import Dashboard from './pages/Dashboard';
 
 const App = () => {
   return (
     <AuthProvider>
-      <Router>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/" element={<Dashboard />} />
-        </Routes>
-      </Router>
+      <Navbar />
+      <Dashboard />
     </AuthProvider>
   );
 };

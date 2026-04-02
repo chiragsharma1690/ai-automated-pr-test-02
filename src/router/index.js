@@ -1,16 +1,15 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Login from '../components/Login';
-import Dashboard from '../pages/Dashboard';
+import React from 'react';
+import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import App from '../App';
 
-const AppRouter = () => {
+const Routes = () => {
   return (
     <Router>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Dashboard />} />
-      </Routes>
+      <Switch>
+        <Route path="/" exact component={App} />
+      </Switch>
     </Router>
   );
 };
 
-export default AppRouter;
+export default Routes;
